@@ -1,26 +1,172 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-principal: #245c45;
+  --color-secundario: #e8b86d;
+  --color-fondo: #faf8f2;
+  --color-texto: #26352d;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: white;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  color: var(--color-principal);
+  font-size: 25px;
+  margin: 0;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  color: var(--color-texto);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero {
+  min-height: 570px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)),
+    url("https://images.unsplash.com/photo-1509840841025-9088ba78a826") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  padding: 60px 10%;
+}
+
+.hero-content {
+  max-width: 650px;
+  color: white;
+}
+
+.hero-content h2 {
+  font-size: 58px;
+  line-height: 1.1;
+  margin: 15px 0;
+}
+
+.hero-content p {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.boton {
+  display: inline-block;
+  background: var(--color-secundario);
+  color: #26352d;
+  padding: 15px 25px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.boton:hover {
+  background: #d6a354;
+}
+
+@media (max-width: 700px) {
+  header {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .hero-content h2 {
+    font-size: 40px;
+  }
+}
+
+
+.destinos {
+  padding: 75px 8%;
+}
+
+.destinos-titulo {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.destinos-titulo>p {
+  color: var(--color-principal);
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.destinos-titulo h2 {
+  font-size: 36px;
+  margin: 10px 0;
+}
+
+.destinos-titulo span {
+  color: #777;
+}
+
+.destinos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.destino-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s;
+}
+
+.destino-card:hover {
+  transform: translateY(-5px);
+}
+
+.destino-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+.destino-info {
+  padding: 20px;
+}
+
+.destino-info h3 {
+  color: var(--color-principal);
+  margin: 0 0 8px;
+}
+
+.destino-info p {
+  color: #777;
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .destinos-grid {
+    grid-template-columns: 1fr;
+  }
 }
