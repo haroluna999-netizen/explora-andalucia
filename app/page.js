@@ -12,6 +12,7 @@ export default function Home() {
           <a href="/">Inicio</a>
           <a href="/destinos">Destinos</a>
           <a href="/categorias">Categorías</a>
+          <a href="/fotografias">Fotografías</a>
           <a href="/favoritos">Favoritos</a>
         </nav>
       </header>
