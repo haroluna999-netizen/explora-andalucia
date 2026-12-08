@@ -9,7 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@prisma/client": "^7.10.1",
     "next": "16.5.0",
+    "prisma": "^8.0.0-rc.40",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
