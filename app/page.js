@@ -1,3 +1,4 @@
+
 export default function Home() {
   return (
     <main>
@@ -31,7 +32,6 @@ export default function Home() {
             Descubrir destinos
           </a>
         </div>
-
       </section>
 
       <section className="destinos">
@@ -47,8 +47,8 @@ export default function Home() {
 
           <article className="destino-card">
             <img
-              src="https://images.unsplash.com/photo-1509840841025-9088ba78a826"
-              alt="Paisaje de Andalucía"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Puente_Nuevo_de_Ronda.jpg"
+              alt="Puente Nuevo de Ronda sobre el Tajo"
             />
             <div className="destino-info">
               <h3>Ronda</h3>
@@ -58,8 +58,8 @@ export default function Home() {
 
           <article className="destino-card">
             <img
-              src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4"
-              alt="Arquitectura histórica"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Alhambra_from_generalife.jpg"
+              alt="La Alhambra de Granada"
             />
             <div className="destino-info">
               <h3>Granada</h3>
@@ -69,8 +69,8 @@ export default function Home() {
 
           <article className="destino-card">
             <img
-              src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21"
-              alt="Playa y mar"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Duna_de_Bolonia,_Bolonia_(Tarifa).jpg"
+              alt="Duna de la playa de Bolonia en Tarifa"
             />
             <div className="destino-info">
               <h3>Playa de Bolonia</h3>
@@ -80,8 +80,8 @@ export default function Home() {
 
           <article className="destino-card">
             <img
-              src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963"
-              alt="Pueblo pintoresco"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Setenil_de_las_Bodegas_(2024).jpg"
+              alt="Casas de Setenil de las Bodegas bajo la roca"
             />
             <div className="destino-info">
               <h3>Setenil de las Bodegas</h3>
@@ -92,8 +92,5 @@ export default function Home() {
         </div>
       </section>
     </main>
-
-
-
   );
 }

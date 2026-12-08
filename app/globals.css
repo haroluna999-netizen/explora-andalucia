@@ -47,7 +47,7 @@ nav a {
   min-height: 570px;
   background:
     linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)),
-    url("https://commons.wikimedia.org/wiki/Special:FilePath/Puente_Nuevo%2CEl_tajo%2C_Ronda.JPG") center/cover no-repeat;
+    url("https://images.unsplash.com/photo-1509840841025-9088ba78a826") center/cover no-repeat;
   display: flex;
   align-items: center;
   padding: 60px 10%;
