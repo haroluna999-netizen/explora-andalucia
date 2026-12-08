@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums.ts"
-import type * as Prisma from "../internal/prismaNamespace.ts"
+import type * as $Enums from "../enums"
+import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model Destination
@@ -209,6 +209,7 @@ export type DestinationWhereInput = {
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
   photos?: Prisma.PhotoListRelationFilter
   tags?: Prisma.DestinationTagListRelationFilter
+  favorites?: Prisma.FavoriteListRelationFilter
 }
 
 export type DestinationOrderByWithRelationInput = {
@@ -223,6 +224,7 @@ export type DestinationOrderByWithRelationInput = {
   category?: Prisma.CategoryOrderByWithRelationInput
   photos?: Prisma.PhotoOrderByRelationAggregateInput
   tags?: Prisma.DestinationTagOrderByRelationAggregateInput
+  favorites?: Prisma.FavoriteOrderByRelationAggregateInput
 }
 
 export type DestinationWhereUniqueInput = Prisma.AtLeast<{
@@ -240,6 +242,7 @@ export type DestinationWhereUniqueInput = Prisma.AtLeast<{
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
   photos?: Prisma.PhotoListRelationFilter
   tags?: Prisma.DestinationTagListRelationFilter
+  favorites?: Prisma.FavoriteListRelationFilter
 }, "id" | "slug">
 
 export type DestinationOrderByWithAggregationInput = {
@@ -281,6 +284,7 @@ export type DestinationCreateInput = {
   category: Prisma.CategoryCreateNestedOneWithoutDestinationsInput
   photos?: Prisma.PhotoCreateNestedManyWithoutDestinationInput
   tags?: Prisma.DestinationTagCreateNestedManyWithoutDestinationInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutDestinationInput
 }
 
 export type DestinationUncheckedCreateInput = {
@@ -294,6 +298,7 @@ export type DestinationUncheckedCreateInput = {
   updatedAt?: Date | string
   photos?: Prisma.PhotoUncheckedCreateNestedManyWithoutDestinationInput
   tags?: Prisma.DestinationTagUncheckedCreateNestedManyWithoutDestinationInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutDestinationInput
 }
 
 export type DestinationUpdateInput = {
@@ -307,6 +312,7 @@ export type DestinationUpdateInput = {
   category?: Prisma.CategoryUpdateOneRequiredWithoutDestinationsNestedInput
   photos?: Prisma.PhotoUpdateManyWithoutDestinationNestedInput
   tags?: Prisma.DestinationTagUpdateManyWithoutDestinationNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutDestinationNestedInput
 }
 
 export type DestinationUncheckedUpdateInput = {
@@ -320,6 +326,7 @@ export type DestinationUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photos?: Prisma.PhotoUncheckedUpdateManyWithoutDestinationNestedInput
   tags?: Prisma.DestinationTagUncheckedUpdateManyWithoutDestinationNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutDestinationNestedInput
 }
 
 export type DestinationCreateManyInput = {
@@ -472,6 +479,20 @@ export type DestinationUpdateOneRequiredWithoutTagsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DestinationUpdateToOneWithWhereWithoutTagsInput, Prisma.DestinationUpdateWithoutTagsInput>, Prisma.DestinationUncheckedUpdateWithoutTagsInput>
 }
 
+export type DestinationCreateNestedOneWithoutFavoritesInput = {
+  create?: Prisma.XOR<Prisma.DestinationCreateWithoutFavoritesInput, Prisma.DestinationUncheckedCreateWithoutFavoritesInput>
+  connectOrCreate?: Prisma.DestinationCreateOrConnectWithoutFavoritesInput
+  connect?: Prisma.DestinationWhereUniqueInput
+}
+
+export type DestinationUpdateOneRequiredWithoutFavoritesNestedInput = {
+  create?: Prisma.XOR<Prisma.DestinationCreateWithoutFavoritesInput, Prisma.DestinationUncheckedCreateWithoutFavoritesInput>
+  connectOrCreate?: Prisma.DestinationCreateOrConnectWithoutFavoritesInput
+  upsert?: Prisma.DestinationUpsertWithoutFavoritesInput
+  connect?: Prisma.DestinationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DestinationUpdateToOneWithWhereWithoutFavoritesInput, Prisma.DestinationUpdateWithoutFavoritesInput>, Prisma.DestinationUncheckedUpdateWithoutFavoritesInput>
+}
+
 export type DestinationCreateWithoutCategoryInput = {
   id?: string
   name: string
@@ -482,6 +503,7 @@ export type DestinationCreateWithoutCategoryInput = {
   updatedAt?: Date | string
   photos?: Prisma.PhotoCreateNestedManyWithoutDestinationInput
   tags?: Prisma.DestinationTagCreateNestedManyWithoutDestinationInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutDestinationInput
 }
 
 export type DestinationUncheckedCreateWithoutCategoryInput = {
@@ -494,6 +516,7 @@ export type DestinationUncheckedCreateWithoutCategoryInput = {
   updatedAt?: Date | string
   photos?: Prisma.PhotoUncheckedCreateNestedManyWithoutDestinationInput
   tags?: Prisma.DestinationTagUncheckedCreateNestedManyWithoutDestinationInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutDestinationInput
 }
 
 export type DestinationCreateOrConnectWithoutCategoryInput = {
@@ -546,6 +569,7 @@ export type DestinationCreateWithoutPhotosInput = {
   updatedAt?: Date | string
   category: Prisma.CategoryCreateNestedOneWithoutDestinationsInput
   tags?: Prisma.DestinationTagCreateNestedManyWithoutDestinationInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutDestinationInput
 }
 
 export type DestinationUncheckedCreateWithoutPhotosInput = {
@@ -558,6 +582,7 @@ export type DestinationUncheckedCreateWithoutPhotosInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   tags?: Prisma.DestinationTagUncheckedCreateNestedManyWithoutDestinationInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutDestinationInput
 }
 
 export type DestinationCreateOrConnectWithoutPhotosInput = {
@@ -586,6 +611,7 @@ export type DestinationUpdateWithoutPhotosInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CategoryUpdateOneRequiredWithoutDestinationsNestedInput
   tags?: Prisma.DestinationTagUpdateManyWithoutDestinationNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutDestinationNestedInput
 }
 
 export type DestinationUncheckedUpdateWithoutPhotosInput = {
@@ -598,6 +624,7 @@ export type DestinationUncheckedUpdateWithoutPhotosInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tags?: Prisma.DestinationTagUncheckedUpdateManyWithoutDestinationNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutDestinationNestedInput
 }
 
 export type DestinationCreateWithoutTagsInput = {
@@ -610,6 +637,7 @@ export type DestinationCreateWithoutTagsInput = {
   updatedAt?: Date | string
   category: Prisma.CategoryCreateNestedOneWithoutDestinationsInput
   photos?: Prisma.PhotoCreateNestedManyWithoutDestinationInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutDestinationInput
 }
 
 export type DestinationUncheckedCreateWithoutTagsInput = {
@@ -622,6 +650,7 @@ export type DestinationUncheckedCreateWithoutTagsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   photos?: Prisma.PhotoUncheckedCreateNestedManyWithoutDestinationInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutDestinationInput
 }
 
 export type DestinationCreateOrConnectWithoutTagsInput = {
@@ -650,6 +679,7 @@ export type DestinationUpdateWithoutTagsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CategoryUpdateOneRequiredWithoutDestinationsNestedInput
   photos?: Prisma.PhotoUpdateManyWithoutDestinationNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutDestinationNestedInput
 }
 
 export type DestinationUncheckedUpdateWithoutTagsInput = {
@@ -662,6 +692,75 @@ export type DestinationUncheckedUpdateWithoutTagsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photos?: Prisma.PhotoUncheckedUpdateManyWithoutDestinationNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutDestinationNestedInput
+}
+
+export type DestinationCreateWithoutFavoritesInput = {
+  id?: string
+  name: string
+  slug: string
+  description: string
+  province: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  category: Prisma.CategoryCreateNestedOneWithoutDestinationsInput
+  photos?: Prisma.PhotoCreateNestedManyWithoutDestinationInput
+  tags?: Prisma.DestinationTagCreateNestedManyWithoutDestinationInput
+}
+
+export type DestinationUncheckedCreateWithoutFavoritesInput = {
+  id?: string
+  name: string
+  slug: string
+  description: string
+  province: string
+  categoryId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  photos?: Prisma.PhotoUncheckedCreateNestedManyWithoutDestinationInput
+  tags?: Prisma.DestinationTagUncheckedCreateNestedManyWithoutDestinationInput
+}
+
+export type DestinationCreateOrConnectWithoutFavoritesInput = {
+  where: Prisma.DestinationWhereUniqueInput
+  create: Prisma.XOR<Prisma.DestinationCreateWithoutFavoritesInput, Prisma.DestinationUncheckedCreateWithoutFavoritesInput>
+}
+
+export type DestinationUpsertWithoutFavoritesInput = {
+  update: Prisma.XOR<Prisma.DestinationUpdateWithoutFavoritesInput, Prisma.DestinationUncheckedUpdateWithoutFavoritesInput>
+  create: Prisma.XOR<Prisma.DestinationCreateWithoutFavoritesInput, Prisma.DestinationUncheckedCreateWithoutFavoritesInput>
+  where?: Prisma.DestinationWhereInput
+}
+
+export type DestinationUpdateToOneWithWhereWithoutFavoritesInput = {
+  where?: Prisma.DestinationWhereInput
+  data: Prisma.XOR<Prisma.DestinationUpdateWithoutFavoritesInput, Prisma.DestinationUncheckedUpdateWithoutFavoritesInput>
+}
+
+export type DestinationUpdateWithoutFavoritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  province?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  category?: Prisma.CategoryUpdateOneRequiredWithoutDestinationsNestedInput
+  photos?: Prisma.PhotoUpdateManyWithoutDestinationNestedInput
+  tags?: Prisma.DestinationTagUpdateManyWithoutDestinationNestedInput
+}
+
+export type DestinationUncheckedUpdateWithoutFavoritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  province?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  photos?: Prisma.PhotoUncheckedUpdateManyWithoutDestinationNestedInput
+  tags?: Prisma.DestinationTagUncheckedUpdateManyWithoutDestinationNestedInput
 }
 
 export type DestinationCreateManyCategoryInput = {
@@ -684,6 +783,7 @@ export type DestinationUpdateWithoutCategoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photos?: Prisma.PhotoUpdateManyWithoutDestinationNestedInput
   tags?: Prisma.DestinationTagUpdateManyWithoutDestinationNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutDestinationNestedInput
 }
 
 export type DestinationUncheckedUpdateWithoutCategoryInput = {
@@ -696,6 +796,7 @@ export type DestinationUncheckedUpdateWithoutCategoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photos?: Prisma.PhotoUncheckedUpdateManyWithoutDestinationNestedInput
   tags?: Prisma.DestinationTagUncheckedUpdateManyWithoutDestinationNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutDestinationNestedInput
 }
 
 export type DestinationUncheckedUpdateManyWithoutCategoryInput = {
@@ -716,11 +817,13 @@ export type DestinationUncheckedUpdateManyWithoutCategoryInput = {
 export type DestinationCountOutputType = {
   photos: number
   tags: number
+  favorites: number
 }
 
 export type DestinationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   photos?: boolean | DestinationCountOutputTypeCountPhotosArgs
   tags?: boolean | DestinationCountOutputTypeCountTagsArgs
+  favorites?: boolean | DestinationCountOutputTypeCountFavoritesArgs
 }
 
 /**
@@ -747,6 +850,13 @@ export type DestinationCountOutputTypeCountTagsArgs<ExtArgs extends runtime.Type
   where?: Prisma.DestinationTagWhereInput
 }
 
+/**
+ * DestinationCountOutputType without action
+ */
+export type DestinationCountOutputTypeCountFavoritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FavoriteWhereInput
+}
+
 
 export type DestinationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -760,6 +870,7 @@ export type DestinationSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
   photos?: boolean | Prisma.Destination$photosArgs<ExtArgs>
   tags?: boolean | Prisma.Destination$tagsArgs<ExtArgs>
+  favorites?: boolean | Prisma.Destination$favoritesArgs<ExtArgs>
   _count?: boolean | Prisma.DestinationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["destination"]>
 
@@ -803,6 +914,7 @@ export type DestinationInclude<ExtArgs extends runtime.Types.Extensions.Internal
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
   photos?: boolean | Prisma.Destination$photosArgs<ExtArgs>
   tags?: boolean | Prisma.Destination$tagsArgs<ExtArgs>
+  favorites?: boolean | Prisma.Destination$favoritesArgs<ExtArgs>
   _count?: boolean | Prisma.DestinationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DestinationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -818,6 +930,7 @@ export type $DestinationPayload<ExtArgs extends runtime.Types.Extensions.Interna
     category: Prisma.$CategoryPayload<ExtArgs>
     photos: Prisma.$PhotoPayload<ExtArgs>[]
     tags: Prisma.$DestinationTagPayload<ExtArgs>[]
+    favorites: Prisma.$FavoritePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1225,6 +1338,7 @@ export interface Prisma__DestinationClient<T, Null = never, ExtArgs extends runt
   category<T extends Prisma.CategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   photos<T extends Prisma.Destination$photosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Destination$photosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PhotoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tags<T extends Prisma.Destination$tagsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Destination$tagsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DestinationTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  favorites<T extends Prisma.Destination$favoritesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Destination$favoritesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1708,6 +1822,30 @@ export type Destination$tagsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.DestinationTagScalarFieldEnum | Prisma.DestinationTagScalarFieldEnum[]
+}
+
+/**
+ * Destination.favorites
+ */
+export type Destination$favoritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Favorite
+   */
+  select?: Prisma.FavoriteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Favorite
+   */
+  omit?: Prisma.FavoriteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FavoriteInclude<ExtArgs> | null
+  where?: Prisma.FavoriteWhereInput
+  orderBy?: Prisma.FavoriteOrderByWithRelationInput | Prisma.FavoriteOrderByWithRelationInput[]
+  cursor?: Prisma.FavoriteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FavoriteScalarFieldEnum | Prisma.FavoriteScalarFieldEnum[]
 }
 
 /**

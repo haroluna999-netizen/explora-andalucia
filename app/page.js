@@ -45,10 +45,9 @@ async function Destinos() {
   const destinos = await prisma.destination.findMany({
     include: {
       category: true,
-      photos: true,
-    },
-    orderBy: {
-      name: "asc",
+      photos: {
+        orderBy: { createdAt: "desc" },
+      },
     },
   });
 

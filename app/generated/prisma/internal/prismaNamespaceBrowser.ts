@@ -17,8 +17,8 @@
 
 import * as runtime from "@prisma/client/runtime/index-browser"
 
-export type * from '../models.ts'
-export type * from './prismaNamespace.ts'
+export type * from '../models'
+export type * from './prismaNamespace'
 
 export const Decimal = runtime.Decimal
 
@@ -55,7 +55,8 @@ export const ModelName = {
   Destination: 'Destination',
   Photo: 'Photo',
   Tag: 'Tag',
-  DestinationTag: 'DestinationTag'
+  DestinationTag: 'DestinationTag',
+  Favorite: 'Favorite'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -125,6 +126,15 @@ export const DestinationTagScalarFieldEnum = {
 } as const
 
 export type DestinationTagScalarFieldEnum = (typeof DestinationTagScalarFieldEnum)[keyof typeof DestinationTagScalarFieldEnum]
+
+
+export const FavoriteScalarFieldEnum = {
+  id: 'id',
+  destinationId: 'destinationId',
+  createdAt: 'createdAt'
+} as const
+
+export type FavoriteScalarFieldEnum = (typeof FavoriteScalarFieldEnum)[keyof typeof FavoriteScalarFieldEnum]
 
 
 export const SortOrder = {

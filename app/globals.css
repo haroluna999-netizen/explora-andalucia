@@ -233,3 +233,82 @@ nav a {
 .admin-form button:hover {
   background: #244632;
 }
+
+
+/* Mejoras generales */
+html {
+  scroll-behavior: smooth;
+}
+
+nav a {
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: var(--color-secundario);
+}
+
+/* Títulos de las páginas */
+.destinos-titulo h1,
+.destinos-titulo h2 {
+  color: var(--color-principal);
+  font-size: 36px;
+  margin: 10px 0;
+}
+
+.destino-info h2,
+.destino-info h3 {
+  color: var(--color-principal);
+  margin: 0 0 12px;
+}
+
+/* Texto de las tarjetas */
+.destino-info p {
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+/* Botones de las tarjetas */
+.destino-info button {
+  background: var(--color-principal);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.destino-info button:hover {
+  background: #17432f;
+  transform: translateY(-2px);
+}
+
+/* Listas de categorías */
+.destino-info ul {
+  padding-left: 20px;
+}
+
+.destino-info li {
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+/* Adaptación a móviles */
+@media (max-width: 700px) {
+  .destinos {
+    padding: 45px 5%;
+  }
+
+  .destinos-titulo h1,
+  .destinos-titulo h2 {
+    font-size: 29px;
+  }
+
+  .admin-container {
+    margin: 25px 15px;
+    padding: 22px;
+  }
+}

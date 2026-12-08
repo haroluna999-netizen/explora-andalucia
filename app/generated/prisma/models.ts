@@ -8,9 +8,10 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/Category.ts'
-export type * from './models/Destination.ts'
-export type * from './models/Photo.ts'
-export type * from './models/Tag.ts'
-export type * from './models/DestinationTag.ts'
-export type * from './commonInputTypes.ts'
+export type * from './models/Category'
+export type * from './models/Destination'
+export type * from './models/Photo'
+export type * from './models/Tag'
+export type * from './models/DestinationTag'
+export type * from './models/Favorite'
+export type * from './commonInputTypes'
