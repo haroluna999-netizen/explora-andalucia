@@ -312,3 +312,50 @@ nav a:hover {
     padding: 22px;
   }
 }
+
+
+/* Selector de apariencia */
+.boton-tema {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 30px;
+  background: var(--color-principal);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Tema oscuro */
+html[data-theme="oscuro"] {
+  --color-principal: #8fc5a5;
+  --color-secundario: #e8b86d;
+  --color-fondo: #18251e;
+  --color-texto: #f1f1e9;
+}
+
+html[data-theme="oscuro"] body {
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+html[data-theme="oscuro"] header,
+html[data-theme="oscuro"] .destino-card,
+html[data-theme="oscuro"] .admin-container {
+  background: #26382e;
+  color: white;
+}
+
+html[data-theme="oscuro"] nav a,
+html[data-theme="oscuro"] .destino-info p {
+  color: #e5e5dc;
+}
+
+html[data-theme="oscuro"] .destino-info h2,
+html[data-theme="oscuro"] .destino-info h3 {
+  color: #a9d8b8;
+}
